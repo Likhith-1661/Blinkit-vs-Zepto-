@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zepto vs Blinkit Comprehensive Analytics (Final)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --zepto: #6a1b9a;
+            --blinkit: #fbc02d;
+            --bg: #f4f7f6;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: var(--primary);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 20px;
+        }
+
+        .section-title {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .card .val {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .card .label {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chart-container {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .neg {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pos {
+            color: red;
+            font-weight: bold;
+        }
+
+        .blinkit-win {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .zepto-win {
+            color: #8e44ad;
+            font-weight: bold;
+        }
+
+        /* Radar Chart Specifics */
+        .radar-box {
+            height: 400px;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Zepto vs Blinkit Master Dashboard</h1>
+        <p>Coverage • Quality • Pricing • Promotions • Stock • Strategy</p>
+    </div>
+
+
+
+    <!-- SECTION 1: DATA QUALITY -->
+    <div class="section-title">1. Data Quality & Coverage</div>
+    <div class="grid">
+        <div class="card">
+            <div class="label">Total Zepto SKUs</div>
+            <div class="val" style="color: var(--zepto)">2,456</div>
+        </div>
+        <div class="card">
+            <div class="label">Total Blinkit SKUs</div>
+            <div class="val" style="color: var(--blinkit)">2,462</div>
+        </div>
+        <div class="card">
+            <div class="label">Direct Matches</div>
+            <div class="val">1,656</div>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <div class="label">Zepto Stock Out Rate</div>
+            <div class="val">0.45%</div>
+        </div>
+        <div class="card">
+            <div class="label">Blinkit Stock Out Rate</div>
+            <div class="val">11.45%</div>
+        </div>
+        <div class="card">
+            <div class="label">Data Inconsistencies</div>
+            <div class="val">1561</div>
+            <div class="label" style="font-size:0.7em">Price Mismatches Found</div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: PRICE & DISCOUNT ANALYSIS -->
+    <div class="section-title">2. Price & Discount Analysis</div>
+    <div class="grid">
+        <div class="card">
+            <div class="label">Zepto Cheaper (SKU Count)</div>
+            <div class="val" style="color: green">1438</div>
+        </div>
+        <div class="card">
+            <div class="label">Blinkit Cheaper (SKU Count)</div>
+            <div class="val" style="color: #e67e22">123</div>
+        </div>
+        <div class="card">
+            <div class="label">Exact Price Match</div>
+            <div class="val" style="color: #7f8c8d">95</div>
+        </div>
+    </div>
+    <div class="grid" style="grid-template-columns: 2fr 1fr;">
+        <div class="chart-container">
+            <h3>Average Price Difference by Category (%)</h3>
+            <canvas id="priceChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>Discount Prevalence</h3>
+            <canvas id="discPenetrationChart"></canvas>
+        </div>
+    </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="chart-container">
+            <h3>Bundling Strategy: Zepto</h3>
+            <canvas id="bundlingZ"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>Bundling Strategy: Blinkit</h3>
+            <canvas id="bundlingB"></canvas>
+        </div>
+    </div>
+    <div class="chart-container">
+        <h3>Top 10 High Variance Products (Pricing Opportunities)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Z Price</th>
+                    <th>B Price</th>
+                    <th>Diff %</th>
+                </tr>
+            </thead>
+            <tbody id="varianceTable"></tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 3: PROMOTION STRATEGY -->
+    <div class="section-title">3. Promotion & Offer Strategy</div>
+    <div class="grid">
+        <div class="card">
+            <div class="label">Zepto Private Label Share</div>
+            <div class="val">0.29%</div>
+        </div>
+        <div class="card">
+            <div class="label">Blinkit Private Label Share</div>
+            <div class="val">0.24%</div>
+        </div>
+    </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="chart-container">
+            <h3>Top Promoted Brands (Zepto) - Avg Discount %</h3>
+            <canvas id="promoBrandsZ"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>Most Promotion-Driven Categories</h3>
+            <canvas id="promoCats"></canvas>
+        </div>
+    </div>
+    <div class="chart-container">
+        <h3>High-Discount High-Potential Items</h3>
+        <p style="font-size:0.8em; color:gray">Items with deep discounts (>30%). High Demand indicated by OOS status.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Discount %</th>
+                    <th>Demand Signal (Stock)</th>
+                </tr>
+            </thead>
+            <tbody id="highPotTable"></tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 4: STOCK & AVAILABILITY -->
+    <div class="section-title">4. Stock & Availability Insights</div>
+    <div class="grid">
+        <div class="card">
+            <div class="label">Inventory Reliability (Zepto)</div>
+            <div class="val" style="color: var(--zepto)">99.55%</div>
+        </div>
+        <div class="card">
+            <div class="label">Inventory Reliability (Blinkit)</div>
+            <div class="val" style="color: var(--blinkit)">88.55%</div>
+        </div>
+    </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="chart-container">
+            <h3>Top Brands with High OOS Rate (Blinkit)</h3>
+            <canvas id="oosBrandsB"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>Category Volatility (Highest OOS Rates)</h3>
+            <canvas id="oosCatsB"></canvas>
+        </div>
+    </div>
+    <div class="chart-container">
+        <h3>Example Out-of-Stock Items</h3>
+        <div style="display:flex; gap:20px;">
+            <div style="flex:1">
+                <h4>Zepto OOS Examples</h4>
+                <ul id="oosZList"></ul>
+            </div>
+            <div style="flex:1">
+                <h4>Blinkit OOS Examples</h4>
+                <ul id="oosBList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: STRATEGIC MARKET POSITION -->
+    <div class="section-title">5. Strategic Market Position (New)</div>
+
+    <div class="grid" style="grid-template-columns: 1fr 2fr;">
+        <!-- Strategic Radar Scorecard -->
+        <div class="chart-container radar-box">
+            <canvas id="strategyRadar"></canvas>
+        </div>
+
+        <!-- Category Leaderboard -->
+        <div class="chart-container">
+            <h3>Market Leader by Category (Based on Pricing Wins)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Winner</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 6: RECOMMENDATIONS -->
+    <div class="section-title">6. Actionable Business Recommendations</div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="chart-container">
+            <h3>⚠️ Repricing Alerts (Zepto > 20% Expensive)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Z Price</th>
+                        <th>B Price</th>
+                    </tr>
+                </thead>
+                <tbody id="repricingTable"></tbody>
+            </table>
+        </div>
+        <div class="chart-container">
+            <h3>💰 Margin Opportunities (Categories >10% Cheaper)</h3>
+            <canvas id="marginChart"></canvas>
+        </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="chart-container">
+            <h3>🛑 Delist / Deprioritize (Avg > 50% Exp)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Z Price</th>
+                        <th>B Price</th>
+                    </tr>
+                </thead>
+                <tbody id="delistTable"></tbody>
+            </table>
+        </div>
+        <div class="chart-container">
+            <h3>🤝 Renegotiate Brands (Avg Price > 10% vs Rival)</h3>
+            <canvas id="negotChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3>🚀 Growth Opportunities (Category Assortment Caps)</h3>
+        <p style="font-size:0.8em; color:gray">Categories where Blinkit has significantly more SKUs than Zepto.</p>
+        <canvas id="growthChart"></canvas>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="label">Acquisition Aggression (Zepto)</div>
+            <div class="val" style="color: var(--zepto)">369</div>
+            <div class="label" style="font-size:0.7em">Products with &gt;40% Disc</div>
+        </div>
+        <div class="card">
+            <div class="label">Acquisition Aggression (Blinkit)</div>
+            <div class="val" style="color: var(--blinkit)">182</div>
+            <div class="label" style="font-size:0.7em">Products with &gt;40% Disc</div>
+        </div>
+        <div class="card">
+            <div class="label">Active Price Wars</div>
+            <div class="val">327</div>
+            <div class="label" style="font-size:0.7em">SKUs with &lt;5% Diff</div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3>Active Price Competition (War Zone Items)</h3>
+        <p style="font-size:0.8em; color:gray">Items where both platforms are fighting closely within a 5% margin.
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Z Price</th>
+                    <th>B Price</th>
+                    <th>Diff %</th>
+                </tr>
+            </thead>
+            <tbody id="warTable"></tbody>
+        </table>
+    </div>
+
+
+
+    <!-- SECTION 7: EXECUTIVE SUMMARY -->
+    <div class="section-title" style="background: #2c3e50; border-left: 5px solid #e74c3c;">7. Executive Summary
+        (Decision-Maker View)</div>
+
+    <div class="grid" style="grid-template-columns: 2fr 1fr;">
+        <div class="chart-container">
+            <h3>Top 5 Strategic Insights</h3>
+            <ul id="topInsights" style="font-size: 1.1em; line-height: 1.6;"></ul>
+        </div>
+        <div class="chart-container">
+            <h3>Competitive Scorecard</h3>
+            <canvas id="scorecardChart"></canvas>
+        </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="card" style="border-left: 5px solid #e74c3c;">
+            <div class="label" style="color: #c0392b; font-weight: bold;">Biggest Risk</div>
+            <div id="bigRisk" style="font-size: 1.1em; margin-top: 10px;"></div>
+        </div>
+        <div class="card" style="border-left: 5px solid #2ecc71;">
+            <div class="label" style="color: #27ae60; font-weight: bold;">Biggest Opportunity</div>
+            <div id="bigOpp" style="font-size: 1.1em; margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3>Recommended Action Items (Next 30-60 Days)</h3>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 0;">
+            <div>
+                <h4 style="border-bottom: 2px solid #3498db; padding-bottom: 5px;">Short-Term (Immediate)</h4>
+                <ul id="stActions"></ul>
+            </div>
+            <div>
+                <h4 style="border-bottom: 2px solid #8e44ad; padding-bottom: 5px;">Long-Term (Strategic)</h4>
+                <ul id="ltActions"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Injection ---
+        const priceDiffData = {"Juices & Drinks": -14.199779842347876, "Dals & Pulses": -13.469672254158716, "Skin & Face Care": -12.552129567678719, "Spices, Salt & Sugar": -12.070501098016999, "Biscuits & Cookies": -11.732933771942472, "Atta & Flours": -11.607181235033156, "Others": -11.241608438558675, "Chocolates & Candies": -11.156758081405766, "Tea & Coffee": -10.718165366628122, "Hair Care": -9.819162553123366, "Snacks & Chips": -9.449750329412367, "Baby Care": -9.443538114701608, "Bath & Body": -9.363611910433331, "Household Care": -8.504209053287653, "Oil & Ghee": -8.308117048237746, "Rice & Grains": -5.691039016651296};
+        const discPenData = [94.1, 72.3];
+        const bundlingZ = {"flat": 100.0, "combo": 0.0};
+        const bundlingB = {"flat": 100.0, "combo": 0.0};
+        const varData = [{"Title_Z": "Nestle Kitkat Chunky Chocoalte Bar", "Price_Z": 198.0, "Price_B": 62, "Price_Diff_Pct": 219.3548387096774}, {"Title_Z": "boat airdopes 141 in ear tws earbuds with mic, 42 hours playtime, enx tech, ipx4 (pure white)", "Price_Z": 999.0, "Price_B": 4490, "Price_Diff_Pct": -77.75055679287306}, {"Title_Z": "nu republic pulse in-ear bluetooth neckband with mic, 50 hrs playtime, pnc, ipx4, bluetooth v5.0 (sliver)", "Price_Z": 499.0, "Price_B": 1999, "Price_Diff_Pct": -75.03751875937968}, {"Title_Z": "Jimmy's Cocktails Margarita 250Ml", "Price_Z": 39.0, "Price_B": 107, "Price_Diff_Pct": -63.55140186915887}, {"Title_Z": "Wonderland Foods California Inshell Walnuts", "Price_Z": 465.0, "Price_B": 290, "Price_Diff_Pct": 60.3448275862069}, {"Title_Z": "raw pressery 100% natural pomegranate juice", "Price_Z": 60.0, "Price_B": 136, "Price_Diff_Pct": -55.88235294117647}, {"Title_Z": "habanero spinach tortilla wrap", "Price_Z": 80.0, "Price_B": 181, "Price_Diff_Pct": -55.80110497237569}, {"Title_Z": "Pass Pass Sweet Magic Mix", "Price_Z": 45.0, "Price_B": 100, "Price_Diff_Pct": -55.00000000000001}, {"Title_Z": "habanero basil pesto dip", "Price_Z": 135.0, "Price_B": 280, "Price_Diff_Pct": -51.78571428571429}, {"Title_Z": "Pass Pass Minty Mix", "Price_Z": 45.0, "Price_B": 92, "Price_Diff_Pct": -51.08695652173913}];
+        const promoZ = {"Dubstep": 72.59411113571429, "Boat": 69.0377586376923, "Nutrijeo": 45.9041816827907, "Sunsilk": 43.43176855666667, "Palmolive": 42.216226905, "Go": 41.81412792, "Pampers": 41.12128140181819, "Wonderland": 40.810896398, "Real": 39.33597371384615, "Crax": 38.54166666625};
+        const promoC = {"Dals & Pulses": 28.006952445911764, "Biscuits & Cookies": 26.594141024931506, "Atta & Flours": 24.6556776938, "Oil & Ghee": 23.705655610663158, "Rice & Grains": 23.320101867745763};
+        const highPotData = [{"Title": "dubstep Buzz X11 Wireless Earbuds 60hrs Playtime Black", "Discount": 93.34889148, "Demand_Signal": "Moderate (Available)"}, {"Title": "dubstep Blaze Flash 65W Type C to C Cable Black", "Discount": 88.52963818, "Demand_Signal": "Moderate (Available)"}, {"Title": "portronics por 1392 fast charging 1 m usb to lightning charging cable, 480 mbps (black)", "Discount": 85.83690987, "Demand_Signal": "Moderate (Available)"}, {"Title": "NU REPUBLIC X Bass Technology 20W Wireless Soundbar 12hrs Playtime Black", "Discount": 84.46321405, "Demand_Signal": "Moderate (Available)"}, {"Title": "DesiDiya 5W Multicolor Crystal Ball Universe LED Lamp", "Discount": 83.08308308, "Demand_Signal": "Moderate (Available)"}];
+        const oosB = {"Wonderland": 41.66666666666667, "Godrej": 37.5, "Nandini": 36.36363636363637, "Mccain": 33.33333333333333, "Himalaya": 28.57142857142857, "Sunfeast": 28.000000000000004, "Happilo": 27.27272727272727, "Whisper": 23.52941176470588, "Kwality": 23.076923076923077, "Unibic": 23.076923076923077};
+        const catOOS = {"Household": 36.36363636363637, "Biscuits & Cookies": 17.97752808988764, "Atta & Flours": 16.0, "Oil & Ghee": 13.0, "Others": 12.262958280657395};
+        const oosZList = ["boat stone 352 bluetooth speaker, 10w, 12hours playtime, bluetooth v5.3 (raging black)", "boat rockerz 255 pro+ bluetooth neckband with upto 60 hours playback, dual pairing and bluetooth v5.2- active (black)", "nestle cerelac multigrain dal veg cereal , 12 to 24 months", "Ruchi Gold Refined Palmolein Oil", "Britannia Sweet Bun"];
+        const oosBList = ["nivea fresh active Deo", "britannia gobbles marble red velvet cake", "Red Bull Energy Drink Green Edition 250 ml, Curuba Elderflower flavour", "Red Bull Energy Drink 250ml (4 Pack)", "bombay shaving company DEODORANT_NOIR_150ML"];
+        const stratRaw = {"zepto": {"Pricing": 86.83574879227052, "Availability": 99.55211726384364, "Promotions": 94.09609120521174}, "blinkit": {"Pricing": 7.427536231884058, "Availability": 88.54589764419171, "Promotions": 72.29894394800975}};
+        const leaderData = {"Atta & Flours": "Zepto", "Bath & Body": "Zepto", "Biscuits & Cookies": "Zepto", "Chocolates & Candies": "Zepto", "Dals & Pulses": "Zepto", "Household": "Zepto", "Juices & Drinks": "Zepto", "Oil & Ghee": "Zepto", "Others": "Zepto", "Rice & Grains": "Zepto", "Snacks & Chips": "Zepto", "Spices": "Zepto", "Tea & Coffee": "Zepto"};
+        const warData = [{"Title_Z": "daawat super long grain basmati rice", "Price_Z": 691.0, "Price_B": 710, "Diff_Pct": -2.676056338028169}, {"Title_Z": "india gate super basmati rice", "Price_Z": 764.0, "Price_B": 749, "Diff_Pct": 2.0026702269692924}, {"Title_Z": "popular essentials tamil ponni boiled rice", "Price_Z": 472.0, "Price_B": 464, "Diff_Pct": 1.7241379310344827}, {"Title_Z": "Tata Sampann Unpolished Kabuli Chana (Big Size), 1kg", "Price_Z": 154.0, "Price_B": 158, "Diff_Pct": -2.5316455696202533}, {"Title_Z": "Tata Sampann 100% Chana Dal Fine Besan, Gram Flour, 1 Kg", "Price_Z": 104.0, "Price_B": 108, "Diff_Pct": -3.7037037037037033}];
+
+        // --- Charts Logic ---
+
+        // 1. Price Diff Chart
+        new Chart(document.getElementById('priceChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(priceDiffData),
+                datasets: [{ label: 'Price Diff %', data: Object.values(priceDiffData), backgroundColor: Object.values(priceDiffData).map(v => v < 0 ? '#6a1b9a' : '#fbc02d') }]
+            },
+            options: { indexAxis: 'y', plugins: { legend: { display: false } } }
+        });
+
+        // 2. Discount Penetration
+        new Chart(document.getElementById('discPenetrationChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Zepto', 'Blinkit'],
+                datasets: [{ label: '% Discounted', data: discPenData, backgroundColor: ['#6a1b9a', '#fbc02d'] }]
+            },
+            options: { scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+        // 3. Bundling Pie Charts
+        function createPie(id, data, color) {
+            new Chart(document.getElementById(id), {
+                type: 'pie',
+                data: {
+                    labels: ['Single Pack', 'Combo/Bulk'],
+                    datasets: [{ data: [data.flat, data.combo], backgroundColor: [color, '#ddd'] }]
+                }
+            });
+        }
+        createPie('bundlingZ', bundlingZ, '#6a1b9a');
+        createPie('bundlingB', bundlingB, '#fbc02d');
+
+        // 4. Variance Table
+        const varTbody = document.getElementById('varianceTable');
+        varData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${row.Title_Z}</td><td>₹${row.Price_Z}</td><td>₹${row.Price_B}</td><td class="${row.Price_Diff_Pct < 0 ? 'neg' : 'pos'}">${row.Price_Diff_Pct.toFixed(1)}%</td>`;
+            varTbody.appendChild(tr);
+        });
+
+        // 5. Promo Brands Chart
+        new Chart(document.getElementById('promoBrandsZ'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(promoZ),
+                datasets: [{ label: 'Avg Discount %', data: Object.values(promoZ), backgroundColor: '#6a1b9a' }]
+            },
+            options: { indexAxis: 'y' }
+        });
+
+        // 6. Promo Categories Chart
+        new Chart(document.getElementById('promoCats'), {
+            type: 'pie',
+            data: {
+                labels: Object.keys(promoC),
+                datasets: [{ data: Object.values(promoC), backgroundColor: ['#e74c3c', '#3498db', '#9b59b6', '#2ecc71', '#f1c40f'] }]
+            }
+        });
+
+        // 7. High Potential Items Table
+        const highPotTbody = document.getElementById('highPotTable');
+        highPotData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${row.Title}</td><td>${row.Discount.toFixed(1)}%</td><td>${row.Demand_Signal}</td>`;
+            highPotTbody.appendChild(tr);
+        });
+
+        // 8. OOS Brands Chart
+        if (Object.keys(oosB).length > 0) {
+            new Chart(document.getElementById('oosBrandsB'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(oosB),
+                    datasets: [{ label: 'OOS Rate %', data: Object.values(oosB), backgroundColor: '#fbc02d' }]
+                },
+                options: { indexAxis: 'y', scales: { x: { beginAtZero: true, max: 100 } } }
+            });
+        }
+
+        // 9. Category OOS Chart
+        new Chart(document.getElementById('oosCatsB'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(catOOS),
+                datasets: [{ label: 'Blinkit OOS %', data: Object.values(catOOS), backgroundColor: '#e74c3c' }]
+            }
+        });
+
+        // 10. OOS Lists
+        const zList = document.getElementById('oosZList');
+        oosZList.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            zList.appendChild(li);
+        });
+        const bList = document.getElementById('oosBList');
+        oosBList.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            bList.appendChild(li);
+        });
+
+        // 11. Strategy Radar Chart
+        new Chart(document.getElementById('strategyRadar'), {
+            type: 'radar',
+            data: {
+                labels: ['Price Competitiveness', 'Stock Reliability', 'Promo Intensity'],
+                datasets: [
+                    {
+                        label: 'Zepto',
+                        data: [stratRaw.zepto.Pricing, stratRaw.zepto.Availability, stratRaw.zepto.Promotions],
+                        backgroundColor: 'rgba(106, 27, 154, 0.2)',
+                        borderColor: '#6a1b9a',
+                        pointBackgroundColor: '#6a1b9a'
+                    },
+                    {
+                        label: 'Blinkit',
+                        data: [stratRaw.blinkit.Pricing, stratRaw.blinkit.Availability, stratRaw.blinkit.Promotions],
+                        backgroundColor: 'rgba(251, 192, 45, 0.2)',
+                        borderColor: '#fbc02d',
+                        pointBackgroundColor: '#fbc02d'
+                    }
+                ]
+            },
+            options: {
+                scales: { r: { beginAtZero: true, max: 100 } }
+            }
+        });
+
+        // 12. Leaderboard Table
+        const leaderTbody = document.getElementById('leaderTable');
+        for (const [cat, winner] of Object.entries(leaderData)) {
+            const tr = document.createElement('tr');
+            const winnerClass = winner === 'Zepto' ? 'zepto-win' : (winner === 'Blinkit' ? 'blinkit-win' : '');
+            tr.innerHTML = `<td>${cat}</td><td class='${winnerClass}'>${winner}</td>`;
+            leaderTbody.appendChild(tr);
+        }
+
+        // 13. War Zone Table
+        const warTbody = document.getElementById('warTable');
+        warData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${row.Title_Z}</td><td>₹${row.Price_Z}</td><td>₹${row.Price_B}</td><td>${row.Diff_Pct.toFixed(2)}%</td>`;
+            warTbody.appendChild(tr);
+        });
+
+        // --- SECTION 6: RECOMMENDATIONS ---
+        const repricingData = [{"Title_Z": "Nestle Kitkat Chunky Chocoalte Bar", "Price_Z": 198.0, "Price_B": 62}, {"Title_Z": "Wonderland Foods California Inshell Walnuts", "Price_Z": 465.0, "Price_B": 290}, {"Title_Z": "toyo kombucha tea exotic peach", "Price_Z": 142.0, "Price_B": 95}, {"Title_Z": "boat airdopes 163 in ear tws earbuds with mic, 40h playtime, signature sound, beast mode & enx tech (active black)", "Price_Z": 1099.0, "Price_B": 799}, {"Title_Z": "mamypoko pant baby diaper (m, 7-12 kg, 74 pieces, upto 12 hours, extra absorb)", "Price_Z": 760.0, "Price_B": 564}, {"Title_Z": "dubstep Blaze 4K High Speed HDMI Cable Black", "Price_Z": 279.0, "Price_B": 209}, {"Title_Z": "boAt Bassheads 95 Wried Earphone Active Black", "Price_Z": 299.0, "Price_B": 229}, {"Title_Z": "boAt Bassheads 95 Wried Earphone Raging Red", "Price_Z": 299.0, "Price_B": 229}, {"Title_Z": "all out ultra mosquito repellent liquid vapourizer machine 2 refills", "Price_Z": 202.0, "Price_B": 160}, {"Title_Z": "boat airdopes 141 in ear truly wireless earbuds with mic, 42 hours playtime, enc, ipx4, bluetooth v5.2 (bold black)", "Price_Z": 999.0, "Price_B": 799}];
+        const marginData = {"Dals & Pulses": 40.26592875367052, "Others": 28.368810724774974, "Juices & Drinks": 28.29357193130295, "Skin & Face Care": 27.105637929211024, "Spices, Salt & Sugar": 26.564166987285017};
+        const delistData = [{"Title_Z": "Nestle Kitkat Chunky Chocoalte Bar", "Price_Z": 198.0, "Price_B": 62}, {"Title_Z": "Wonderland Foods California Inshell Walnuts", "Price_Z": 465.0, "Price_B": 290}];
+        const negotData = {};
+        const growthData = {"Chocolates & Candies": 29, "Spices, Salt & Sugar": 23, "Tea & Coffee": 13, "Biscuits & Cookies": 11, "Atta & Flours": 10};
+
+        // 14. Repricing Table
+        const repTbody = document.getElementById('repricingTable');
+        repricingData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${row.Title_Z}</td><td>₹${row.Price_Z}</td><td>₹${row.Price_B}</td>`;
+            repTbody.appendChild(tr);
+        });
+
+        // 15. Margin Chart
+        new Chart(document.getElementById('marginChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(marginData),
+                datasets: [{ label: 'Zepto Cheaper By %', data: Object.values(marginData), backgroundColor: '#2ecc71' }]
+            },
+            options: { indexAxis: 'y' }
+        });
+
+        // 16. Delist Table
+        const delTbody = document.getElementById('delistTable');
+        delistData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${row.Title_Z}</td><td>₹${row.Price_Z}</td><td>₹${row.Price_B}</td>`;
+            delTbody.appendChild(tr);
+        });
+
+        // 17. Negotiation Chart
+        new Chart(document.getElementById('negotChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(negotData),
+                datasets: [{ label: 'Price Premium Ratio', data: Object.values(negotData), backgroundColor: '#e74c3c' }]
+            },
+            options: { indexAxis: 'y', scales: { x: { beginAtZero: false, min: 1 } } }
+        });
+
+        // 18. Growth Chart
+        new Chart(document.getElementById('growthChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(growthData),
+                datasets: [{ label: 'Missing SKUs (Gap)', data: Object.values(growthData), backgroundColor: '#34495e' }]
+            }
+        });
+
+        // --- SECTION 7: EXECUTIVE SUMMARY ---
+        const insights = ["Zepto is cheaper in 86.8% of matched products (1438/1656 SKUs).", "Zepto has superior stock reliability (0.45% OOS) compared to Blinkit (11.45% OOS).", "Biggest pricing gap is in Juices & Drinks, where Zepto is 14.2% cheaper.", "Top growth opportunity: Chocolates & Candies (Blinkit has 29 more SKUs).", "Immediate Repricing Risk: 10 SKUs identified where Zepto is >20% more expensive."];
+        const risk = "High Price Variance: 10 products are significantly overpriced (>20%) vs Blinkit, risking customer churn.";
+        const opportunity = "Margin Expansion: 5 categories identified where Zepto is >10% cheaper, allowing for smart price increases.";
+        const stActions = ["Reprice the top 10 'High Variance' items immediately to match or undercut Blinkit.", "Investigate supply chain for 'high OOS' categories to maintain reliability advantage."];
+        const ltActions = ["Expand assortment in Chocolates & Candies to close the SKU gap.", "Renegotiate terms with brands where Zepto pays a premium (e.g., specific high-cost items)."];
+        const scorecard = {"Pricing": {"Zepto": 9, "Blinkit": 7}, "Availability": {"Zepto": 10, "Blinkit": 6}, "Assortment": {"Zepto": 8, "Blinkit": 9}, "User_Exp": {"Zepto": 8, "Blinkit": 7}};
+
+        // Populate Text Fields
+        const ulInsights = document.getElementById('topInsights');
+        insights.forEach(i => {
+            const li = document.createElement('li');
+            li.textContent = i;
+            ulInsights.appendChild(li);
+        });
+
+        document.getElementById('bigRisk').textContent = risk;
+        document.getElementById('bigOpp').textContent = opportunity;
+
+        const ulSt = document.getElementById('stActions');
+        stActions.forEach(a => {
+            const li = document.createElement('li');
+            li.textContent = a;
+            ulSt.appendChild(li);
+        });
+
+        const ulLt = document.getElementById('ltActions');
+        ltActions.forEach(a => {
+            const li = document.createElement('li');
+            li.textContent = a;
+            ulLt.appendChild(li);
+        });
+
+        // Scorecard Chart
+        const categories = Object.keys(scorecard);
+        const zScores = categories.map(c => scorecard[c].Zepto);
+        const bScores = categories.map(c => scorecard[c].Blinkit);
+
+        new Chart(document.getElementById('scorecardChart'), {
+            type: 'radar',
+            data: {
+                labels: categories,
+                datasets: [
+                    { label: 'Zepto', data: zScores, backgroundColor: 'rgba(106, 27, 154, 0.2)', borderColor: '#6a1b9a' },
+                    { label: 'Blinkit', data: bScores, backgroundColor: 'rgba(251, 192, 45, 0.2)', borderColor: '#fbc02d' }
+                ]
+            },
+            options: {
+                scales: { r: { beginAtZero: true, max: 10 } }
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+{
+    "specific_oos_items": {
+        "zepto": [
+            "boat stone 352 bluetooth speaker, 10w, 12hours playtime, bluetooth v5.3 (raging black)",
+            "boat rockerz 255 pro+ bluetooth neckband with upto 60 hours playback, dual pairing and bluetooth v5.2- active (black)",
+            "nestle cerelac multigrain dal veg cereal , 12 to 24 months",
+            "Ruchi Gold Refined Palmolein Oil",
+            "Britannia Sweet Bun"
+        ],
+        "blinkit": [
+            "nivea fresh active Deo",
+            "britannia gobbles marble red velvet cake",
+            "Red Bull Energy Drink Green Edition 250 ml, Curuba Elderflower flavour",
+            "Red Bull Energy Drink 250ml (4 Pack)",
+            "bombay shaving company DEODORANT_NOIR_150ML"
+        ]
+    },
+    "brand_oos_high": {
+        "zepto": {
+            "Boat": 15.384615384615385,
+            "Pampers": 9.090909090909092,
+            "India": 9.090909090909092,
+            "Kurkure": 8.333333333333332,
+            "Milky": 4.0,
+            "Nestle": 3.8461538461538463,
+            "Britannia": 2.0,
+            "Amul": 0.0,
+            "Aashirvaad": 0.0,
+            "Colgate": 0.0
+        },
+        "blinkit": {
+            "Wonderland": 41.66666666666667,
+            "Godrej": 37.5,
+            "Nandini": 36.36363636363637,
+            "Mccain": 33.33333333333333,
+            "Himalaya": 28.57142857142857,
+            "Sunfeast": 28.000000000000004,
+            "Happilo": 27.27272727272727,
+            "Whisper": 23.52941176470588,
+            "Kwality": 23.076923076923077,
+            "Unibic": 23.076923076923077
+        }
+    },
+    "category_volatility_high": {
+        "zepto": {
+            "Dals & Pulses": 2.941176470588235,
+            "Rice & Grains": 1.694915254237288,
+            "Tea & Coffee": 1.3333333333333335,
+            "Oil & Ghee": 1.0526315789473684,
+            "Others": 0.4199160167966407
+        },
+        "blinkit": {
+            "Household": 36.36363636363637,
+            "Biscuits & Cookies": 17.97752808988764,
+            "Atta & Flours": 16.0,
+            "Oil & Ghee": 13.0,
+            "Others": 12.262958280657395
+        }
+    },
+    "reliability_score": {
+        "zepto": 99.55,
+        "blinkit": 88.55
+    },
+    "location_note": "Analysis restricted to Bangalore (560102) due to 95% concentration of data."
+}

@@ -1,0 +1,2 @@
+Total_Zepto_SKUs,Total_Blinkit_SKUs,Direct_Matches,Zepto_OOS_Rate,Blinkit_OOS_Rate,Zepto_Cheaper_Count,Blinkit_Cheaper_Count,Exact_Match_Count,Biggest_Risk_Text,Biggest_Opp_Text
+2456,2462,1656,0.45,11.45,1438,123,95,"High Price Variance: 10 products are significantly overpriced (>20%) vs Blinkit, risking customer churn.","Margin Expansion: 5 categories identified where Zepto is >10% cheaper, allowing for smart price increases."

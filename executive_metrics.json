@@ -1,0 +1,39 @@
+{
+    "top_insights": [
+        "Zepto is cheaper in 86.8% of matched products (1438/1656 SKUs).",
+        "Zepto has superior stock reliability (0.45% OOS) compared to Blinkit (11.45% OOS).",
+        "Biggest pricing gap is in Juices & Drinks, where Zepto is 14.2% cheaper.",
+        "Top growth opportunity: Chocolates & Candies (Blinkit has 29 more SKUs).",
+        "Immediate Repricing Risk: 10 SKUs identified where Zepto is >20% more expensive."
+    ],
+    "biggest_risk": "High Price Variance: 10 products are significantly overpriced (>20%) vs Blinkit, risking customer churn.",
+    "biggest_opportunity": "Margin Expansion: 5 categories identified where Zepto is >10% cheaper, allowing for smart price increases.",
+    "actions": {
+        "short_term": [
+            "Reprice the top 10 'High Variance' items immediately to match or undercut Blinkit.",
+            "Investigate supply chain for 'high OOS' categories to maintain reliability advantage."
+        ],
+        "long_term": [
+            "Expand assortment in Chocolates & Candies to close the SKU gap.",
+            "Renegotiate terms with brands where Zepto pays a premium (e.g., specific high-cost items)."
+        ]
+    },
+    "scorecard": {
+        "Pricing": {
+            "Zepto": 9,
+            "Blinkit": 7
+        },
+        "Availability": {
+            "Zepto": 10,
+            "Blinkit": 6
+        },
+        "Assortment": {
+            "Zepto": 8,
+            "Blinkit": 9
+        },
+        "User_Exp": {
+            "Zepto": 8,
+            "Blinkit": 7
+        }
+    }
+}

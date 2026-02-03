@@ -1,0 +1,66 @@
+{
+    "top_promo_brands": {
+        "zepto": {
+            "Dubstep": 72.59411113571429,
+            "Boat": 69.0377586376923,
+            "Nutrijeo": 45.9041816827907,
+            "Sunsilk": 43.43176855666667,
+            "Palmolive": 42.216226905,
+            "Go": 41.81412792,
+            "Pampers": 41.12128140181819,
+            "Wonderland": 40.810896398,
+            "Real": 39.33597371384615,
+            "Crax": 38.54166666625
+        },
+        "blinkit": {
+            "Dubstep": 70.28405518666666,
+            "Boat": 69.48492263875,
+            "Nu": 67.82073094076924,
+            "Sunsilk": 41.77033281333333,
+            "Dukes": 40.90909090833333,
+            "Nutrijeo": 39.7429600514186,
+            "Unibic": 37.323391488846156,
+            "Real": 30.976071986785715,
+            "Wonderland": 30.763540255833334,
+            "Crax": 30.659090906625
+        }
+    },
+    "private_label_share": {
+        "zepto": 0.29,
+        "blinkit": 0.24
+    },
+    "high_pot_items": [
+        {
+            "Title": "dubstep Buzz X11 Wireless Earbuds 60hrs Playtime Black",
+            "Discount": 93.34889148,
+            "Demand_Signal": "Moderate (Available)"
+        },
+        {
+            "Title": "dubstep Blaze Flash 65W Type C to C Cable Black",
+            "Discount": 88.52963818,
+            "Demand_Signal": "Moderate (Available)"
+        },
+        {
+            "Title": "portronics por 1392 fast charging 1 m usb to lightning charging cable, 480 mbps (black)",
+            "Discount": 85.83690987,
+            "Demand_Signal": "Moderate (Available)"
+        },
+        {
+            "Title": "NU REPUBLIC X Bass Technology 20W Wireless Soundbar 12hrs Playtime Black",
+            "Discount": 84.46321405,
+            "Demand_Signal": "Moderate (Available)"
+        },
+        {
+            "Title": "DesiDiya 5W Multicolor Crystal Ball Universe LED Lamp",
+            "Discount": 83.08308308,
+            "Demand_Signal": "Moderate (Available)"
+        }
+    ],
+    "top_promo_categories": {
+        "Dals & Pulses": 28.006952445911764,
+        "Biscuits & Cookies": 26.594141024931506,
+        "Atta & Flours": 24.6556776938,
+        "Oil & Ghee": 23.705655610663158,
+        "Rice & Grains": 23.320101867745763
+    }
+}

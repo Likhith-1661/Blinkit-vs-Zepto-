@@ -1,0 +1,101 @@
+{
+    "cheaper_count": {
+        "zepto": 1438,
+        "blinkit": 123,
+        "tie": 95
+    },
+    "avg_diff_by_category": {
+        "Juices & Drinks": -14.199779842347876,
+        "Dals & Pulses": -13.469672254158716,
+        "Skin & Face Care": -12.552129567678719,
+        "Spices, Salt & Sugar": -12.070501098016999,
+        "Biscuits & Cookies": -11.732933771942472,
+        "Atta & Flours": -11.607181235033156,
+        "Others": -11.241608438558675,
+        "Chocolates & Candies": -11.156758081405766,
+        "Tea & Coffee": -10.718165366628122,
+        "Hair Care": -9.819162553123366,
+        "Snacks & Chips": -9.449750329412367,
+        "Baby Care": -9.443538114701608,
+        "Bath & Body": -9.363611910433331,
+        "Household Care": -8.504209053287653,
+        "Oil & Ghee": -8.308117048237746,
+        "Rice & Grains": -5.691039016651296
+    },
+    "high_variance_products": [
+        {
+            "Title_Z": "Nestle Kitkat Chunky Chocoalte Bar",
+            "Price_Z": 198.0,
+            "Price_B": 62,
+            "Price_Diff_Pct": 219.3548387096774
+        },
+        {
+            "Title_Z": "boat airdopes 141 in ear tws earbuds with mic, 42 hours playtime, enx tech, ipx4 (pure white)",
+            "Price_Z": 999.0,
+            "Price_B": 4490,
+            "Price_Diff_Pct": -77.75055679287306
+        },
+        {
+            "Title_Z": "nu republic pulse in-ear bluetooth neckband with mic, 50 hrs playtime, pnc, ipx4, bluetooth v5.0 (sliver)",
+            "Price_Z": 499.0,
+            "Price_B": 1999,
+            "Price_Diff_Pct": -75.03751875937968
+        },
+        {
+            "Title_Z": "Jimmy's Cocktails Margarita 250Ml",
+            "Price_Z": 39.0,
+            "Price_B": 107,
+            "Price_Diff_Pct": -63.55140186915887
+        },
+        {
+            "Title_Z": "Wonderland Foods California Inshell Walnuts",
+            "Price_Z": 465.0,
+            "Price_B": 290,
+            "Price_Diff_Pct": 60.3448275862069
+        },
+        {
+            "Title_Z": "raw pressery 100% natural pomegranate juice",
+            "Price_Z": 60.0,
+            "Price_B": 136,
+            "Price_Diff_Pct": -55.88235294117647
+        },
+        {
+            "Title_Z": "habanero spinach tortilla wrap",
+            "Price_Z": 80.0,
+            "Price_B": 181,
+            "Price_Diff_Pct": -55.80110497237569
+        },
+        {
+            "Title_Z": "Pass Pass Sweet Magic Mix",
+            "Price_Z": 45.0,
+            "Price_B": 100,
+            "Price_Diff_Pct": -55.00000000000001
+        },
+        {
+            "Title_Z": "habanero basil pesto dip",
+            "Price_Z": 135.0,
+            "Price_B": 280,
+            "Price_Diff_Pct": -51.78571428571429
+        },
+        {
+            "Title_Z": "Pass Pass Minty Mix",
+            "Price_Z": 45.0,
+            "Price_B": 92,
+            "Price_Diff_Pct": -51.08695652173913
+        }
+    ],
+    "discount_penetration": {
+        "zepto": 94.1,
+        "blinkit": 72.3
+    },
+    "bundling_split": {
+        "zepto": {
+            "flat": 100.0,
+            "combo": 0.0
+        },
+        "blinkit": {
+            "flat": 100.0,
+            "combo": 0.0
+        }
+    }
+}

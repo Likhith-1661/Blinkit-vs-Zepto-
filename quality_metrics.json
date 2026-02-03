@@ -1,0 +1,38 @@
+{
+    "total_zepto": 2456,
+    "total_blinkit": 2462,
+    "common_categories": [
+        "Others",
+        "Hair Care",
+        "Bath & Body",
+        "Household Care",
+        "Rice & Grains",
+        "Spices, Salt & Sugar",
+        "Snacks & Chips",
+        "Biscuits & Cookies",
+        "Chocolates & Candies",
+        "Skin & Face Care",
+        "Tea & Coffee",
+        "Baby Care",
+        "Oil & Ghee",
+        "Juices & Drinks",
+        "Dals & Pulses",
+        "Atta & Flours"
+    ],
+    "missing_in_zepto": [],
+    "missing_in_blinkit": [],
+    "oos_zepto_pct": 0.45,
+    "oos_blinkit_pct": 11.45,
+    "matched_skus": 1656,
+    "inconsistencies": {
+        "price": 1561,
+        "quantity": 0,
+        "brand": 0
+    },
+    "unreliable_count": {
+        "zepto": 0,
+        "blinkit": 0
+    },
+    "unreliable_categories_zepto": {},
+    "unreliable_categories_blinkit": {}
+}

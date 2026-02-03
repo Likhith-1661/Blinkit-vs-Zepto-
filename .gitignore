@@ -1,0 +1,10 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# System
+.DS_Store
+
+# Temporary / Large Files
+*.log

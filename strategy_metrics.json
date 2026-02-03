@@ -1,0 +1,84 @@
+{
+    "category_leaders": {
+        "Atta & Flours": "Zepto",
+        "Bath & Body": "Zepto",
+        "Biscuits & Cookies": "Zepto",
+        "Chocolates & Candies": "Zepto",
+        "Dals & Pulses": "Zepto",
+        "Household": "Zepto",
+        "Juices & Drinks": "Zepto",
+        "Oil & Ghee": "Zepto",
+        "Others": "Zepto",
+        "Rice & Grains": "Zepto",
+        "Snacks & Chips": "Zepto",
+        "Spices": "Zepto",
+        "Tea & Coffee": "Zepto"
+    },
+    "brand_price_deltas": {
+        "zepto_cheaper": {
+            "Crax": -29.125398690616084,
+            "Go": -27.08123460708047,
+            "Raw": -25.734953365981323,
+            "Nivea": -22.930459008410022,
+            "Modern": -21.849776685303
+        },
+        "blinkit_cheaper": {
+            "Tide": -3.0062194064636336,
+            "Lay'S": -1.9880141171701273,
+            "India": 2.61664811226662,
+            "Boat": 7.54479063148349,
+            "Nestle": 13.974797695323103
+        }
+    },
+    "active_competition": {
+        "count": 327,
+        "examples": [
+            {
+                "Title_Z": "daawat super long grain basmati rice",
+                "Price_Z": 691.0,
+                "Price_B": 710,
+                "Diff_Pct": -2.676056338028169
+            },
+            {
+                "Title_Z": "india gate super basmati rice",
+                "Price_Z": 764.0,
+                "Price_B": 749,
+                "Diff_Pct": 2.0026702269692924
+            },
+            {
+                "Title_Z": "popular essentials tamil ponni boiled rice",
+                "Price_Z": 472.0,
+                "Price_B": 464,
+                "Diff_Pct": 1.7241379310344827
+            },
+            {
+                "Title_Z": "Tata Sampann Unpolished Kabuli Chana (Big Size), 1kg",
+                "Price_Z": 154.0,
+                "Price_B": 158,
+                "Diff_Pct": -2.5316455696202533
+            },
+            {
+                "Title_Z": "Tata Sampann 100% Chana Dal Fine Besan, Gram Flour, 1 Kg",
+                "Price_Z": 104.0,
+                "Price_B": 108,
+                "Diff_Pct": -3.7037037037037033
+            }
+        ]
+    },
+    "strategy_radar": {
+        "zepto": {
+            "Pricing": 86.83574879227052,
+            "Availability": 99.55211726384364,
+            "Promotions": 94.09609120521174
+        },
+        "blinkit": {
+            "Pricing": 7.427536231884058,
+            "Availability": 88.54589764419171,
+            "Promotions": 72.29894394800975
+        }
+    },
+    "acquisition_aggression": {
+        "zepto_deep_disc_count": 369,
+        "blinkit_deep_disc_count": 182
+    }
+}
